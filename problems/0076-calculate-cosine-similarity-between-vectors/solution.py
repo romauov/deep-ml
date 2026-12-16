@@ -1,14 +1,15 @@
-import numpy as np
+import torch
+import torch.nn.functional as F
 
-def cosine_similarity(v1, v2):
+def cosine_similarity(v1: torch.Tensor, v2: torch.Tensor) -> float:
     """
-    Calculate the cosine_similarity of two vectors.
+    Calculate the cosine similarity of two vectors using PyTorch.
     Args:
-        vec1 (numpy.ndarray): 1D array representing the first vector.
-        vec2 (numpy.ndarray): 1D array representing the second vector.
+        v1 (torch.Tensor): 1D tensor representing the first vector.
+        v2 (torch.Tensor): 1D tensor representing the second vector.
     Returns:
-        The cosine_similarity of the two vectors.
+        float: The cosine similarity of the two vectors.
     """
-    v1_norm = v1 / np.linalg.norm(v1)
-    v2_norm = v2 / np.linalg.norm(v2)
-    return v1_norm @ v2_norm
+    v1 = v1.float()
+    v2 = v2.float()
+    return F.cosine_similarity(v1, v2, dim=0).item()
